@@ -10,16 +10,16 @@ npm install orpc-unwrap
 
 ## Usage
 
-Let a domain operation return its expected failures as error values:
+Let a domain operation return its expected failures as error values.
+Define their classes with [fehler](https://github.com/IlyaSemenov/fehler#readme) or as any other subclass of `Error`:
 
 ```ts
-export class InvoiceNotFoundError extends Error {
-  override name = "InvoiceNotFoundError" as const
+import { defineError } from "fehler"
 
-  constructor() {
-    super("Invoice not found.")
-  }
-}
+export class InvoiceNotFoundError extends defineError(
+  "InvoiceNotFoundError",
+  "Invoice not found.",
+) {}
 
 export async function payInvoice(
   id: string,
@@ -53,6 +53,7 @@ A domain error of the map becomes the declared error of its code, with the domai
 Any other error is rethrown as is and stays in the result type, so a forgotten error shows in the type of the procedure output.
 
 Give each domain error class a member of its own, such as a literal `name`: TypeScript compares classes by their members, so it cannot tell apart error classes without one.
+A class that fehler defines has a literal `name`; in a plain subclass of `Error`, declare it as `override name = "InvoiceNotFoundError" as const`.
 
 Map only codes whose `data` is optional: a domain error does not provide it.
 
