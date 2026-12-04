@@ -44,6 +44,14 @@ expectTypeOf(createUnwrap(optionalListMap, toRpcError)(result)).toEqualTypeOf<
   { id: number } | NotFoundError | UnknownError
 >()
 
+// A class whose constructor takes a union of argument lists maps its errors out of the result.
+declare const UnionArgsError: abstract new (
+  ...args: [options?: ErrorOptions] | [message: string, options?: ErrorOptions]
+) => NotFoundError
+expectTypeOf(createUnwrap({ NOT_FOUND: UnionArgsError }, toRpcError)(result)).toEqualTypeOf<
+  { id: number } | ClosedError | UnknownError
+>()
+
 // @ts-expect-error A rule takes an error class.
 createUnwrap({ NOT_FOUND: Date }, toRpcError)
 

@@ -1,5 +1,6 @@
+// A rest parameter of the type `never`, unlike `never[]`, accepts a constructor whose arguments are a union of fixed-length tuples.
 /** A class of domain errors that an operation returns as a value. */
-export type ErrorClass = abstract new (...args: never[]) => Error
+export type ErrorClass = abstract new (...args: never) => Error
 
 /**
  * Selects the domain errors that become an RPC error of one code.
@@ -18,7 +19,7 @@ export type ErrorMap<TCode extends string> = Partial<Record<TCode, ErrorRules>>
 export type KnownCodes<TMap, TCode extends string> = Record<Exclude<keyof TMap, TCode>, never>
 
 // `InstanceType` resolves the abstract `ErrorClass` itself to `any`, which would empty the result type of a map typed by `ErrorMap`.
-type ClassError<TClass> = TClass extends abstract new (...args: never[]) => infer TError
+type ClassError<TClass> = TClass extends abstract new (...args: never) => infer TError
   ? TError
   : never
 
